@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10100f">
+  <title>Outfit Studio — AI Try-On</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/">OUTFIT<span>STUDIO</span></a><span class="tag">AI VIRTUAL TRY-ON</span></header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">YOUR LOOK, REIMAGINED</p>
+      <h1>Try on <em>anything.</em></h1>
+      <p class="lede">Two photos in. A fresh look out. Upload a base photo and a clothing reference to create your virtual try-on.</p>
+    </section>
+    <form id="tryon-form">
+      <section class="upload-grid">
+        <label class="upload-card" for="model">
+          <span class="step">01 / BASE PHOTO</span>
+          <div class="preview" id="model-preview"><div class="upload-icon">＋</div><strong>Upload your base image</strong><small>Person wearing the current outfit</small></div>
+          <input id="model" name="model" type="file" accept="image/jpeg,image/png,image/webp" required>
+          <span class="file-hint">JPG, PNG or WebP · Max 7 MB</span>
+        </label>
+        <label class="upload-card" for="garment">
+          <span class="step">02 / CLOTHING REFERENCE</span>
+          <div class="preview" id="garment-preview"><div class="upload-icon">＋</div><strong>Upload clothing image</strong><small>Product photo, flat lay or worn outfit</small></div>
+          <input id="garment" name="garment" type="file" accept="image/jpeg,image/png,image/webp" required>
+          <span class="file-hint">JPG, PNG or WebP · Max 7 MB</span>
+        </label>
+      </section>
+      <label class="consent"><input id="permission" type="checkbox" required><span>I have permission to use both images and understand they will be processed by FASHN to generate the result.</span></label>
+      <button id="generate" type="submit"><span>Generate new outfit</span><b>↗</b></button>
+      <p class="fineprint">Your images are sent securely from this server to FASHN for processing. Generation uses your FASHN API credits.</p>
+    </form>
+    <section class="result-section" id="result-section" hidden>
+      <div class="result-heading"><div><p class="eyebrow">THE NEW LOOK</p><h2>Your try-on result</h2></div><button id="reset" class="secondary" type="button">Start over</button></div>
+      <div class="result-frame" id="result-frame"><div class="loader" id="loader"></div><p id="status">Preparing your try-on…</p><img id="result-image" alt="Generated virtual try-on result" hidden></div>
+      <a id="download" class="download" download="outfit-studio-result.png" hidden>Download image ↗</a>
+    </section>
+    <div id="message" role="status" aria-live="polite"></div>
+  </main>
+  <footer><span>OUTFIT STUDIO</span><span>Independent project · Powered by FASHN</span></footer>
+</body>
+</html>
