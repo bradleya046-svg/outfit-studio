@@ -21,7 +21,7 @@ const upload = multer({
 app.use(helmet({ contentSecurityPolicy: {
   directives: {
     defaultSrc: ["'self'"],
-    imgSrc: ["'self'", "data:", "https:"],
+    imgSrc: ["'self'", "data:", "blob:", "https:"],
     styleSrc: ["'self'", "'unsafe-inline'"],
     scriptSrc: ["'self'"],
     connectSrc: ["'self'"],
@@ -29,7 +29,7 @@ app.use(helmet({ contentSecurityPolicy: {
     upgradeInsecureRequests: []
   }
 }}));
-app.use(express.static(__dirname));
+app.use(express.staticy(__dirname));
 app.use('/api/', rateLimit({ windowMs: 60_000, limit: 8, standardHeaders: 'draft-7', legacyHeaders: false }));
 
 app.get('/api/health', (_req, res) => res.json({ ok: true, configured: Boolean(process.env.FASHN_API_KEY) }));
